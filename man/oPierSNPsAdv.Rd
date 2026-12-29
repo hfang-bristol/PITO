@@ -14,8 +14,8 @@ score.cap = 100,
 distance.max = 20000,
 decay.kernel = c("constant", "slow", "linear", "rapid"),
 decay.exponent = 2,
-GR.SNP = c("dbSNP_Common", "dbSNP_GWAS", "dbSNP_Single"),
-GR.Gene = c("UCSC_knownGene", "UCSC_knownCanonical"),
+GR.SNP = "dbSNP_Common",
+GR.Gene = "UCSC_knownGene",
 include.TAD = c("none", "GM12878", "IMR90", "MSC", "TRO", "H1", "MES",
 "NPC"),
 include.QTL = NA,
@@ -99,27 +99,24 @@ can be one of 'slow' for slow decay, 'linear' for linear decay, and
 default, it sets to 2}
 
 \item{GR.SNP}{the genomic regions of SNPs. By default, it is
-'dbSNP_GWAS', that is, SNPs from dbSNP (version 146) restricted to GWAS
-SNPs and their LD SNPs (hg19). It can be 'dbSNP_Common', that is,
-Common SNPs from dbSNP (version 146) plus GWAS SNPs and their LD SNPs
-(hg19). Alternatively, the user can specify the customised input. To do
-so, first save your RData file (containing an GR object) into your
-local computer, and make sure the GR object content names refer to
-dbSNP IDs. Then, tell "GR.SNP" with your RData file name (with or
-without extension), plus specify your file RData path in "placeholder".
-Note: you can also load your customised GR object directly}
+'dbSNP_Common', that is, Common SNPs from dbSNP (version 151) plus GWAS
+SNPs and their LD SNPs (hg19). Alternatively, the user can specify the
+customised input. To do so, first save your RData file (containing an
+GR object) into your local computer, and make sure the GR object
+content names refer to dbSNP IDs. Then, tell "GR.SNP" with your RData
+file name (with or without extension), plus specify your file RData
+path in "placeholder". Note: you can also load your customised GR
+object directly}
 
 \item{GR.Gene}{the genomic regions of genes. By default, it is
 'UCSC_knownGene', that is, UCSC known genes (together with genomic
-locations) based on human genome assembly hg19. It can be
-'UCSC_knownCanonical', that is, UCSC known canonical genes (together
-with genomic locations) based on human genome assembly hg19.
-Alternatively, the user can specify the customised input. To do so,
-first save your RData file (containing an GR object) into your local
-computer, and make sure the GR object content names refer to Gene
-Symbols. Then, tell "GR.Gene" with your RData file name (with or
-without extension), plus specify your file RData path in "placeholder".
-Note: you can also load your customised GR object directly}
+locations) based on human genome assembly hg19. Alternatively, the user
+can specify the customised input. To do so, first save your RData file
+(containing an GR object) into your local computer, and make sure the
+GR object content names refer to Gene Symbols. Then, tell "GR.Gene"
+with your RData file name (with or without extension), plus specify
+your file RData path in "placeholder". Note: you can also load your
+customised GR object directly}
 
 \item{include.TAD}{TAD boundary regions are also included. By default,
 it is 'none' to disable this option. Otherwise, inclusion of a TAD
@@ -219,7 +216,7 @@ edge attribute, RWR will assume to walk on the weighted network}
 
 \item{seeds.inclusive}{logical to indicate whether non-network seed
 genes are included for prioritisation. If TRUE (by default), these
-genes will be added to the netowrk}
+genes will be added to the network}
 
 \item{normalise}{the way to normalise the adjacency matrix of the input
 graph. It can be 'laplacian' for laplacian normalisation, 'row' for

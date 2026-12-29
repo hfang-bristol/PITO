@@ -2,7 +2,7 @@
 #'
 #' \code{oSEAdotplot} is supposed to visualise enrichment results using dot-like plot. It returns a ggplot2 object.
 #'
-#' @param obj an object of class "eSET" or "eSAD". Alterntively, it can be a data frame having all these columns (named as 'name','adjp','or','CIl','CIu'), optionally having these columns ('nO','group','onto','namespace')
+#' @param obj an object of class "eSET" or "eSAD". Alterntively, it can be a data frame having all these columns (named as 'name','adjp','zscore'), optionally having these columns ('nO','group','onto','namespace')
 #' @param FDR.cutoff FDR cutoff used to declare the significant terms. By default, it is set to 0.05
 #' @param colors a 2-element vector for color-coded points. By default, it is c("pink","red"), responding to the insignificant and the significant
 #' @param y.scale how to transform the y scale. It can be "normal" for no transformation, and "log" for log-based transformation
@@ -34,7 +34,7 @@ oSEAdotplot <- function(obj, FDR.cutoff=0.05, colors=c("pink","red"), y.scale=c(
         return(NULL)
     }
     
-    group <- onto <- name <- nO <- adjp <- or <- CIl <- CIu <- namespace <- NULL
+    group <- onto <- name <- nO <- adjp <- zscore <- namespace <- NULL
     
     df <- NULL
     if(is(obj,'eSAD')){
@@ -47,7 +47,7 @@ oSEAdotplot <- function(obj, FDR.cutoff=0.05, colors=c("pink","red"), y.scale=c(
 	
 	if(is(df,'data.frame')){
 		
-		if(all(c('name','adjp','or','CIl','CIu') %in% colnames(df))){
+		if(all(c('name','adjp','zscore') %in% colnames(df))){
 		
 			if(!('nO' %in% colnames(df))){
 				df %>% dplyr::mutate(nO=1) -> df

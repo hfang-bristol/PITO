@@ -71,7 +71,7 @@ oBiproject <- function(g, verbose=TRUE)
 		E(ig)$weight <- rep(1, ecount(ig))
 	}
 	
-	df_edges <- get.data.frame(ig, what="edges")[,c("from","to","weight")]
+	df_edges <- as_data_frame(ig, what="edges")[,c("from","to","weight")]
 	
 	## ynode versus xnode
 	if(length(unique(df_edges$from)) < length(unique(df_edges$to))){
@@ -98,7 +98,7 @@ oBiproject <- function(g, verbose=TRUE)
 	colnames(xM) <- rownames(xM) <- xnode.names
 	
 	## ig_x: igraph from projected adjacency matrix on xnodes
-	ig_x <- igraph::graph.adjacency(xM, mode="undirected", weighted=TRUE, diag=FALSE)
+	ig_x <- igraph::graph_from_adjacency_matrix(xM, mode="undirected", weighted=TRUE, diag=FALSE)
 	### remove loops and multiple edges
 	#ig_x <- oNetInduce(ig_x, nodes_query=V(ig_x)$name, knn=0, largest.comp=TRUE)
 
@@ -110,10 +110,10 @@ oBiproject <- function(g, verbose=TRUE)
     endT <- Sys.time()
     if(verbose){
         message(paste(c("\nFinish at ",as.character(endT)), collapse=""), appendLF=TRUE)
-    }
-    
-    runTime <- as.numeric(difftime(strptime(endT, "%Y-%m-%d %H:%M:%S"), strptime(startT, "%Y-%m-%d %H:%M:%S"), units="secs"))
-    message(paste(c("Runtime in total is: ",runTime," secs\n"), collapse=""), appendLF=TRUE)
-
+	
+		runTime <- as.numeric(difftime(strptime(endT, "%Y-%m-%d %H:%M:%S"), strptime(startT, "%Y-%m-%d %H:%M:%S"), units="secs"))
+		message(paste(c("Runtime in total (oBiproject) is: ",runTime," secs\n"), collapse=""), appendLF=TRUE)
+	}
+	
     invisible(ig_x)
 }

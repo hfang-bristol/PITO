@@ -68,7 +68,7 @@ oAddCoords <- function(g, node.attr=NULL, glayout=layout_with_kk, edge.color.alt
 	}
 	
 	type <- community <- contribution <- name <- NULL
-	df_nodes <- igraph::get.data.frame(ig,what="vertices")
+	df_nodes <- igraph::as_data_frame(ig,what="vertices")
 	df_nodes$node.attr <- df_nodes[,node.attr]
 	
 	if(all(c("type",node.attr,"contribution") %in% colnames(df_nodes))){
@@ -86,7 +86,9 @@ oAddCoords <- function(g, node.attr=NULL, glayout=layout_with_kk, edge.color.alt
 	if(1){
 		ls_tmp <- split(x=df_nodes$name, f=df_nodes$node.attr)
 		ls_ig <- lapply(ls_tmp, function(x){
-			g <- oNetInduce(ig, nodes_query=x, knn=0, largest.comp=TRUE)
+			#g <- oNetInduce(ig, nodes_query=x, knn=0, largest.comp=TRUE)
+			# debug: 2026-06-22
+			g <- oNetInduce(ig, nodes_query=x, knn=0, largest.comp=F)
 		})
 		
 		## collectively
@@ -126,7 +128,7 @@ oAddCoords <- function(g, node.attr=NULL, glayout=layout_with_kk, edge.color.alt
 		m <- df_nodes$node.attr
 		names(m) <- df_nodes$name
 		### edges
-		df_edges <- igraph::get.data.frame(ig,what="edges")
+		df_edges <- igraph::as_data_frame(ig,what="edges")
 		### decide on edges within and between community
 		ind <- match(df_edges$from, names(m))
 		m1 <- m[ind]

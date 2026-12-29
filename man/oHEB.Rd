@@ -14,7 +14,7 @@ leave.size = NULL,
 limit.expansion = 1.2,
 edge.tension = 0.8,
 edge.alpha = 0.8,
-edge.width = 0.8,
+edge.width = 0.5,
 edge.palette = NULL
 )
 }

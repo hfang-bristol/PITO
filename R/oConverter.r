@@ -74,7 +74,7 @@ oConverter <- function(obj, from=c("igraph","dgCMatrix","dtree","lol","json"), t
         
         if(to=="dgCMatrix"){
 			## get adjacency matrix
-			if ("weight" %in% list.edge.attributes(obj)){
+			if ("weight" %in% igraph::edge_attr_names(obj)){
 				E(obj)$weight <- as.numeric(E(obj)$weight)
 				objConverted <- igraph::as_adjacency_matrix(obj, type="both", attr="weight", edges=F, names=T, sparse=getIgraphOpt("sparsematrices"))
 			}else{
@@ -83,7 +83,7 @@ oConverter <- function(obj, from=c("igraph","dgCMatrix","dtree","lol","json"), t
 			
         }else if(to %in% c("dtree","lol","json","igraph_tree")){
 			## get edges data frame
-        	df_edges <- igraph::get.data.frame(obj, what="edges")
+        	df_edges <- igraph::as_data_frame(obj, what="edges")
         	
         	## append 'ROOT' if not a tree
 			df <- df_edges
@@ -115,7 +115,7 @@ oConverter <- function(obj, from=c("igraph","dgCMatrix","dtree","lol","json"), t
 						# return: a hierarchical list object with a root node and children
 						func.igraph2list <- function(g, thisNode) {
 							nm <- igraph::vertex_attr(g, "name", thisNode)
-							childNodes <- V(g)[which(igraph::shortest.paths(g, thisNode, mode="out")==1)]
+							childNodes <- V(g)[which(igraph::shortest_paths(g, thisNode, mode="out")==1)]
 							if(length(childNodes)==0){
 								return(list(name=nm))
 							}

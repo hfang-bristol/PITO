@@ -6,7 +6,7 @@
 \usage{
 oTIG(
 data,
-method = c("hybrid", "jaccard", "empirical"),
+method = c("empirical", "hybrid", "jaccard"),
 empirical.cutoff = 0.5
 )
 }

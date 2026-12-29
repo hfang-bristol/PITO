@@ -7,50 +7,8 @@
 oDefineRGB(
 data = NULL,
 entity = c("SNP", "chr:start-end", "data.frame", "bed", "GRanges"),
-include.RGB = c(NA, "PCHiC_PMID27863249_Combined",
-"PCHiC_PMID27863249_Activated_total_CD4_T_cells",
-"PCHiC_PMID27863249_Endothelial_precursors",
-"PCHiC_PMID27863249_Erythroblasts",
-"PCHiC_PMID27863249_Fetal_thymus", "PCHiC_PMID27863249_Macrophages_M0",
-"PCHiC_PMID27863249_Macrophages_M1",
-"PCHiC_PMID27863249_Macrophages_M2",
-"PCHiC_PMID27863249_Megakaryocytes", "PCHiC_PMID27863249_Monocytes",
-"PCHiC_PMID27863249_Naive_B_cells",
-"PCHiC_PMID27863249_Naive_CD4_T_cells",
-"PCHiC_PMID27863249_Naive_CD8_T_cells",
-"PCHiC_PMID27863249_Neutrophils",
-
-"PCHiC_PMID27863249_Nonactivated_total_CD4_T_cells",
-"PCHiC_PMID27863249_Total_B_cells",
-"PCHiC_PMID27863249_Total_CD4_T_cells",
-"PCHiC_PMID27863249_Total_CD8_T_cells", "PCHiC_PMID31501517_Combined",
-"PCHiC_PMID31501517_AdrenalGland", "PCHiC_PMID31501517_Aorta",
-"PCHiC_PMID31501517_Bladder", "PCHiC_PMID31501517_Cardiomyocytes",
-"PCHiC_PMID31501517_Combined",
-"PCHiC_PMID31501517_DorsolateralPrefrontalCortex",
-"PCHiC_PMID31501517_Esophagus", "PCHiC_PMID31501517_Fat",
-"PCHiC_PMID31501517_Fibroblast",
-"PCHiC_PMID31501517_Gastric",
-"PCHiC_PMID31501517_H1", "PCHiC_PMID31501517_H1MesenchymalStemCell",
-"PCHiC_PMID31501517_H1MesendodermStemCell",
-"PCHiC_PMID31501517_H1NeuralProgenitorCell",
-"PCHiC_PMID31501517_Hippocampus",
-"PCHiC_PMID31501517_LCL", "PCHiC_PMID31501517_LeftHeartVentricle",
-"PCHiC_PMID31501517_Liver", "PCHiC_PMID31501517_Lung",
-"PCHiC_PMID31501517_Ovary",
-"PCHiC_PMID31501517_Pancreas", "PCHiC_PMID31501517_Psoas",
-"PCHiC_PMID31501517_RightHeartVentricle",
-"PCHiC_PMID31501517_RightHeatAtrium",
-
-"PCHiC_PMID31501517_SigmoidColon", "PCHiC_PMID31501517_SmallBowel",
-"PCHiC_PMID31501517_Spleen", "PCHiC_PMID31501517_Thymus",
-"PCHiC_PMID31501517_Trophoblast", "PCHiC_PMID31367015_Combined",
-"PCHiC_PMID31367015_astrocytes", "PCHiC_PMID31367015_Combined",
-"PCHiC_PMID31367015_excitatory", "PCHiC_PMID31367015_hippocampal",
-"PCHiC_PMID31367015_motor", "PCHiC_PMID31253982_islet",
-"PCHiC_PMID29955040_CMhESC",
-"PCHiC_PMID25938943_CD34", "PCHiC_PMID25938943_GM12878"),
-GR.SNP = c("dbSNP_GWAS", "dbSNP_Common", "dbSNP_Single"),
+include.RGB = NA,
+GR.SNP = "dbSNP_Common",
 verbose = TRUE,
 placeholder = NULL,
 guid = NULL
@@ -75,16 +33,14 @@ linked to SNPs will be included according to Promoter Capture HiC
 'Note'}
 
 \item{GR.SNP}{the genomic regions of SNPs. By default, it is
-'dbSNP_GWAS', that is, SNPs from dbSNP (version 146) restricted to GWAS
-SNPs and their LD SNPs (hg19). It can be 'dbSNP_Common', that is,
-Common SNPs from dbSNP (version 146) plus GWAS SNPs and their LD SNPs
-(hg19). Alternatively, the user can specify the customised input. To do
-so, first save your RData file (containing an GR object) into your
-local computer, and make sure the GR object content names refer to
-dbSNP IDs. Then, tell "GR.SNP" with your RData file name (with or
-without extension), plus specify your file RData path in
-"RData.location". Note: you can also load your customised GR object
-directly}
+'dbSNP_Common', that is, Common SNPs from dbSNP (version 151) plus GWAS
+SNPs and their LD SNPs (hg19). Alternatively, the user can specify the
+customised input. To do so, first save your RData file (containing an
+GR object) into your local computer, and make sure the GR object
+content names refer to dbSNP IDs. Then, tell "GR.SNP" with your RData
+file name (with or without extension), plus specify your file RData
+path in "placeholder". Note: you can also load your customised GR
+object directly}
 
 \item{verbose}{logical to indicate whether the messages will be
 displayed in the screen. By default, it sets to true for display}
@@ -198,12 +154,12 @@ data <- names(ImmunoBase$AS$variants)
 
 # b) extract HiC-gene pairs given a list of AS SNPs
 df <- oDefineRGB(data, include.RGB="PCHiC_PMID27863249_Monocytes",
-GR.SNP="dbSNP_GWAS", placeholder=placeholder)
+GR.SNP="dbSNP_Common", placeholder=placeholder)
 head(df)
 
 # c) extract HiC-gene pairs given a list of AS SNPs
 df_all <- oDefineRGB(include.RGB="PCHiC_PMID27863249_Monocytes",
-GR.SNP="dbSNP_GWAS", placeholder=placeholder)
+GR.SNP="dbSNP_Common", placeholder=placeholder)
 }
 }
 \seealso{

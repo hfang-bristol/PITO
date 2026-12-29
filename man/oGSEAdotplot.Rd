@@ -7,7 +7,7 @@
 oGSEAdotplot(
 eGSEA,
 top = 1,
-colormap = "spectral",
+colormap = "spectral.top",
 zlim = NULL,
 ncolors = 64,
 xlab = NULL,

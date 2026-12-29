@@ -21,7 +21,7 @@ label.size = 2,
 \arguments{
 \item{obj}{an object of class "eSET" or "eSAD". Alterntively, it can be
 a data frame having all these columns (named as
-'name','adjp','or','CIl','CIu'), optionally having these columns
+'name','adjp','zscore'), optionally having these columns
 ('nO','group','onto','namespace')}
 
 \item{FDR.cutoff}{FDR cutoff used to declare the significant terms. By

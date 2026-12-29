@@ -41,7 +41,7 @@ oBigraph <- function(g, algorithm=c("louvain","leading_eigen","fast_greedy","wal
     algorithm <- match.arg(algorithm)
     
     if(is(g,"graphNEL")){
-        ig <- igraph.from.graphNEL(g)
+        ig <- igraph::graph_from_graphnel(g)
     }else{
         ig <- g
     }
@@ -81,7 +81,7 @@ oBigraph <- function(g, algorithm=c("louvain","leading_eigen","fast_greedy","wal
 		E(ig)$weight <- rep(1, ecount(ig))
 	}
 	
-	df_edges <- get.data.frame(ig, what="edges")[,c("from","to","weight")]
+	df_edges <- igraph::as_data_frame(ig, what="edges")[,c("from","to","weight")]
 	
 	################
 	if(length(unique(df_edges$from))==1 | length(unique(df_edges$to))==1){
@@ -116,7 +116,7 @@ oBigraph <- function(g, algorithm=c("louvain","leading_eigen","fast_greedy","wal
 	colnames(xM) <- rownames(xM) <- xnode.names
 	
 	## ig_x: igraph from projected adjacency matrix on xnodes
-	ig_x <- igraph::graph.adjacency(xM, mode="undirected", weighted=TRUE, diag=FALSE)
+	ig_x <- igraph::graph_from_adjacency_matrix(xM, mode="undirected", weighted=TRUE, diag=FALSE)
 	### remove loops and multiple edges
 	ig_x <- oNetInduce(ig_x, nodes_query=V(ig_x)$name, knn=0, largest.comp=F)
 
@@ -327,7 +327,7 @@ oBigraph <- function(g, algorithm=c("louvain","leading_eigen","fast_greedy","wal
 	
 	############
 	############
-	ig_converted <- igraph::graph.data.frame(elist, directed=FALSE)
+	ig_converted <- igraph::graph_from_data_frame(elist, directed=FALSE)
 	ind_x <- match(V(ig_converted)$name, out$xnode.memb$xnode.names)
 	ind_y <- match(V(ig_converted)$name, out$ynode.memb$ynode.names)
 	## type
@@ -355,10 +355,10 @@ oBigraph <- function(g, algorithm=c("louvain","leading_eigen","fast_greedy","wal
     endT <- Sys.time()
     if(verbose){
         message(paste(c("\nFinish at ",as.character(endT)), collapse=""), appendLF=TRUE)
-    }
-    
-    runTime <- as.numeric(difftime(strptime(endT, "%Y-%m-%d %H:%M:%S"), strptime(startT, "%Y-%m-%d %H:%M:%S"), units="secs"))
-    message(paste(c("Runtime in total is: ",runTime," secs\n"), collapse=""), appendLF=TRUE)
-
+	
+		runTime <- as.numeric(difftime(strptime(endT, "%Y-%m-%d %H:%M:%S"), strptime(startT, "%Y-%m-%d %H:%M:%S"), units="secs"))
+		message(paste(c("Runtime in total (oBigraph) is: ",runTime," secs\n"), collapse=""), appendLF=TRUE)
+	}
+	
     invisible(ig_converted)
 }

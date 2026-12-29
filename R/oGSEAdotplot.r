@@ -45,8 +45,8 @@
 #' grid.arrange(grobs=ls_gp, ncol=2)
 #' }
 
-oGSEAdotplot <- function(eGSEA, top=1, colormap="spectral", zlim=NULL, ncolors=64, xlab=NULL, title=c('setID','none'), subtitle=c('leading','enrichment','both','none'), clab='Priority\nrating', x.scale=c("normal","sqrt","log"), peak=TRUE, peak.color='black', leading=FALSE, leading.size=2.5, leading.color='steelblue4', leading.alpha=1, leading.padding=0.2, leading.arrow=0.01, leading.force=0.01, leading.query=NULL, leading.query.only=FALSE, leading.edge.only=FALSE, leading.label.direction=c("none","left"), compact=FALSE, font.family="sans", ...)
-{3
+oGSEAdotplot <- function(eGSEA, top=1, colormap="spectral.top", zlim=NULL, ncolors=64, xlab=NULL, title=c('setID','none'), subtitle=c('leading','enrichment','both','none'), clab='Priority\nrating', x.scale=c("normal","sqrt","log"), peak=TRUE, peak.color='black', leading=FALSE, leading.size=2.5, leading.color='steelblue4', leading.alpha=1, leading.padding=0.2, leading.arrow=0.01, leading.force=0.01, leading.query=NULL, leading.query.only=FALSE, leading.edge.only=FALSE, leading.label.direction=c("none","left"), compact=FALSE, font.family="sans", ...)
+{
 	
 	x.scale <- match.arg(x.scale)
 	title <- match.arg(title)

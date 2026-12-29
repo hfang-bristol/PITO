@@ -51,7 +51,7 @@ oDAGclade <- function(ig, nodes_query=NULL, verbose=TRUE)
 	tibble::tibble(node=nodes_query) %>% mutate(ig=map(node, function(x){
 		neighs.out <- igraph::neighborhood(ig, order=vcount(ig), nodes=x, mode="out")
 		nodeInduced <- neighs.out %>% unlist %>% unique()
-		subg <- igraph::induced.subgraph(ig, vids=nodeInduced)
+		subg <- igraph::induced_subgraph(ig, vids=nodeInduced)
 		
 		# updata distance
 		if(!is.null(V(subg)$distance)){

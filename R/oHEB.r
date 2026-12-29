@@ -41,7 +41,7 @@
 #' gp + guides(color='none') + scale_edge_colour_gradientn(limits=c(0,50), colors=oColormap('white-black')(64), guide=guide_edge_colorbar("Link\nscore",barwidth=unit(8,'pt')))
 #' }
 
-oHEB <- function(g, leave.label.size=3, leave.label.color="black", leave.label.wrap=NULL, leave.label.expansion=1.1, leave.size=NULL, limit.expansion=1.2, edge.tension=0.8, edge.alpha=0.8, edge.width=0.8, edge.palette=NULL)
+oHEB <- function(g, leave.label.size=3, leave.label.color="black", leave.label.wrap=NULL, leave.label.expansion=1.1, leave.size=NULL, limit.expansion=1.2, edge.tension=0.8, edge.alpha=0.8, edge.width=0.5, edge.palette=NULL)
 {
     
     if (!is(g,"igraph")){
@@ -75,10 +75,10 @@ oHEB <- function(g, leave.label.size=3, leave.label.color="black", leave.label.w
 		## calculate within-community degree
 		if(1){
 			# degree within each community
-			df_tmp <- igraph::get.data.frame(ig,what="vertices")
+			df_tmp <- igraph::as_data_frame(ig,what="vertices")
 			ls_tmp <- split(x=df_tmp$name, f=df_tmp$community)
 			ls_degree <- lapply(ls_tmp, function(x){
-				ig_tmp <- igraph::induced.subgraph(ig, x)
+				ig_tmp <- igraph::induced_subgraph(ig, x)
 				within.degrees <- igraph::degree(ig_tmp)
 				data.frame(name=names(within.degrees), degree=within.degrees, stringsAsFactors=F)
 			})
@@ -102,7 +102,7 @@ oHEB <- function(g, leave.label.size=3, leave.label.color="black", leave.label.w
 		message(sprintf("The igraph object has %d nodes and %d edges (%s) ...", vcount(ig), ecount(ig), as.character(Sys.time())), appendLF=T)
 		
 		community <- order <- NULL
-		df_nodes <- igraph::get.data.frame(ig,what="vertices")
+		df_nodes <- igraph::as_data_frame(ig,what="vertices")
 		#df_nodes$community <- factor(df_nodes$community, levels=unique(df_nodes$community))
 		df_nodes <- df_nodes %>% dplyr::arrange(community,order)
 
@@ -146,7 +146,7 @@ oHEB <- function(g, leave.label.size=3, leave.label.color="black", leave.label.w
 		##################
 		## adjacency relations
 		##################
-		df_edges <- igraph::get.data.frame(ig)
+		df_edges <- igraph::as_data_frame(ig)
 		from <- match(df_edges$from, df_vertices$name)
 		to <- match(df_edges$to, df_vertices$name)
 		#value <- df_edges$weight

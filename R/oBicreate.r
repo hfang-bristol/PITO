@@ -49,7 +49,7 @@ oBicreate <- function(data, verbose=TRUE)
 	colnames(df_relations) <- c("from","to","weight")
 	
 	## create a bipartitle graph
-	ig <- igraph::graph.data.frame(d=df_relations, directed=T, vertices=df_nodes)
+	ig <- igraph::graph_from_data_frame(d=df_relations, directed=T, vertices=df_nodes)
 	
 	vec_type <- sort(table(V(ig)$type))
 	if(verbose){
